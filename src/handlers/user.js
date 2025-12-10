@@ -9,6 +9,8 @@ import {
 import { createUserValidator } from "../validators/user.js";
 import useValidator from "../middlewares/useValidator.js";
 
+import { updateUserValidator } from "../validators/user.js";
+
 const USER_ROUTER = Router();
 
 USER_ROUTER.post(
@@ -42,7 +44,7 @@ USER_ROUTER.get("/:id", async (req, res, next) => {
   }
 });
 
-USER_ROUTER.patch("/:id", async (req, res, next) => {
+USER_ROUTER.patch("/:id",useValidator(updateUserValidator), async (req, res, next) => {
   try {
     const user = await updateUser(req.params.id, req.body);
     res.status(200).json(user);

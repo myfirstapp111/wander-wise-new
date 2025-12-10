@@ -1,5 +1,10 @@
+
 import { register, login } from "../services/auth.js";
 import Router from "express";
+
+import useValidator from "../middlewares/useValidator.js";
+import { loginValidator } from "../validators/auth.js";
+
 
 const AUTH_ROUTER = Router();
 
@@ -12,7 +17,7 @@ AUTH_ROUTER.post("/register", async (req, res, next) => {
   }
 });
 
-AUTH_ROUTER.post("/login", async (req, res, next) => {
+AUTH_ROUTER.post("/login",useValidator(loginValidator), async (req, res, next) => {
   try {
     const result = await login(req.body);
     res.status(200).json(result);

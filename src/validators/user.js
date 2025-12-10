@@ -21,3 +21,32 @@ export const createUserValidator = [
     .isLength({ min: 8 })
     .withMessage("Password must be at least 8 characters long"),
 ];
+
+export const updateUserValidator = [
+  body("name")
+    .optional()
+    .notEmpty()
+    .withMessage("Name cannot be empty"),
+
+  body("email")
+    .optional()
+    .notEmpty()
+    .withMessage("Email cannot be empty")
+    .isEmail()
+    .withMessage("Invalid email")
+    .custom(async (value, { req }) => {
+      const user = await User.findOne({ email: value });
+
+      // If found email belongs to a *different* user
+      if (user && user._id.toString() !== req.params.id) {
+        throw new Error("This email has already been taken");
+      }
+
+      return true;
+    }),
+
+  body("password")
+    .optional()
+    .isLength({ min: 8 })
+    .withMessage("Password must be at least 8 characters long"),
+];
